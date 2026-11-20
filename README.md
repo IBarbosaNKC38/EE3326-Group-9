@@ -17,24 +17,14 @@ python -m http.server 8000
 
 Open `http://localhost:8000`. You can also open `index.html` directly and **Import JSON** if your browser prevents loading local files.
 
-Role
+Role:
 Primary responsibility
 
-Project Manager / Integration Lead
-Schedule, GitHub repo owner, merges pull requests, Part F integration & CLI
-M2, Part 
-Data Engineer
-Data generation, loading, cleaning and aggregation with Pandas
-Part D
-Numerical Methods Lead
-Vectorized NumPy algorithms and their validation
-Part C
-Software Architect (OOP Lead)
-Class design, inheritance, composition, UML diagram
-Part E
-Quality & Documentation Lead
-Team pytest suite, README, docstrings, video editing
-Testing, M4
+Project Manager / Integration Lead Schedule, GitHub repo owner, merges pull requests, Part F integration & CLI M2, Part 
+Data Engineer Data generation, loading, cleaning and aggregation with Pandas Part D
+Numerical Methods Lead Vectorized NumPy algorithms and their validation Part C
+Software Architect (OOP Lead) Class design, inheritance, composition, UML diagram Part E
+Quality & Documentation Lead Team pytest suite, README, docstrings, video editing Testing, M4
 
 ## Sharing updates via GitHub
 

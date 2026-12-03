@@ -60,4 +60,10 @@ Pages may be unavailable or have restricted visibility for private repositories,
 - M4: Thu Dec 10, 2026 (30 pts): 8–10 minute video, 10–15 slides, evaluations, release `v2.0-final`.
 - Optional EC: up to 20 pts, due Dec 10.
 
+## Milestone 3 — Setup, Running & Testing
+
+### Install
+```bash
+pip install -r requirements.txt
+
 Every member must implement one Part A/B function, author at least three pytest tests, have at least 10 meaningful commits, and speak for at least a minute in the video. The worksheet's tasks and allocation percentages are **suggested planning assignments**, not additional course requirements.

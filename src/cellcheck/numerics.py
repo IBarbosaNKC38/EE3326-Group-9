@@ -1,0 +1,39 @@
+"""Part C - Degradation modelling with NumPy.
+
+Vectorized numerical tools for CellCheck: spike detection helpers
+(rolling median, z-score outliers), capacity-fade curve fitting, and
+end-of-life / remaining-useful-life prediction.
+
+Numerical Methods Lead: Shishir Bashyal
+"""
+
+import numpy as np
+
+
+def rolling_median(x, window):
+    """Return the sliding-window median of x (valid part only).
+
+    Parameters
+    ----------
+    x : array-like
+        1-D sequence of numbers.
+    window : int
+        Number of points in each window (1 <= window <= len(x)).
+
+    Returns
+    -------
+    numpy.ndarray
+        Median of every window, length ``len(x) - window + 1``.
+
+    Raises
+    ------
+    ValueError
+        If ``window`` is smaller than 1 or larger than ``len(x)``.
+    """
+    x = np.asarray(x, dtype=float)
+    if window < 1 or window > len(x):
+        raise ValueError(f"window must be between 1 and {len(x)}, got {window}")
+    # One row per window, e.g. [1, 9, 2, 8, 3] with window 3 ->
+    # [[1, 9, 2], [9, 2, 8], [2, 8, 3]]
+    windows = np.lib.stride_tricks.sliding_window_view(x, window)
+    return np.median(windows, axis=1)

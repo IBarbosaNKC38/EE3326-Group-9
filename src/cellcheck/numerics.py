@@ -109,3 +109,32 @@ def predict_eol_cycle(coeffs, nominal_ah, threshold_pct=80):
     roots = np.roots(p)                        # may be complex
     good = roots[np.isclose(roots.imag, 0) & (roots.real > 0)].real
     return float(good.min()) if good.size > 0 else np.nan
+
+
+def remaining_useful_life(cycles, capacity, nominal_ah, threshold_pct=80, degree=2):
+    """Return the number of cycles left before end of life.
+
+    Parameters
+    ----------
+    cycles : array-like
+        Cycle numbers measured so far (the last one is the current cycle).
+    capacity : array-like
+        Measured capacity (Ah) at each cycle.
+    nominal_ah : float
+        Nominal capacity of the cell (Ah).
+    threshold_pct : float, optional
+        End-of-life threshold in percent of nominal (default 80).
+    degree : int, optional
+        Degree of the fitted polynomial (default 2).
+
+    Returns
+    -------
+    float
+        ``max(0, EOL - last cycle)``, or ``np.nan`` if EOL cannot be predicted.
+    """
+    cycles = np.asarray(cycles, dtype=float)
+    eol = predict_eol_cycle(fit_degradation(cycles, capacity, degree),
+                            nominal_ah, threshold_pct)
+    if np.isnan(eol):
+        return np.nan
+    return max(0.0, eol - cycles[-1])  # a cell already past EOL has 0 cycles left

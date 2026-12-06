@@ -37,3 +37,26 @@ def rolling_median(x, window):
     # [[1, 9, 2], [9, 2, 8], [2, 8, 3]]
     windows = np.lib.stride_tricks.sliding_window_view(x, window)
     return np.median(windows, axis=1)
+
+
+def zscore_outliers(x, z=3.0):
+    """Return a boolean mask that is True where |x - mean| / std > z.
+
+    Parameters
+    ----------
+    x : array-like
+        1-D sequence of numbers.
+    z : float, optional
+        Z-score threshold (default 3.0).
+
+    Returns
+    -------
+    numpy.ndarray of bool
+        Same shape as ``x``. All False if the signal is constant (std == 0).
+    """
+    x = np.asarray(x, dtype=float)
+    std = x.std()
+    if std == 0:
+        # A constant signal has no outliers (and dividing by 0 would give NaN)
+        return np.zeros(x.shape, dtype=bool)
+    return np.abs(x - x.mean()) / std > z

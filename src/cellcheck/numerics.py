@@ -81,3 +81,31 @@ def fit_degradation(cycles, capacity, degree=2):
     """
     return np.polyfit(np.asarray(cycles, dtype=float),
                       np.asarray(capacity, dtype=float), degree)
+
+
+def predict_eol_cycle(coeffs, nominal_ah, threshold_pct=80):
+    """Return the cycle where the fitted capacity reaches threshold_pct % of nominal.
+
+    Solves ``poly(n) = threshold_pct / 100 * nominal_ah`` by moving the target to
+    the left side (subtracting it from the constant term) and finding the roots.
+
+    Parameters
+    ----------
+    coeffs : array-like
+        Polynomial coefficients, highest power first.
+    nominal_ah : float
+        Nominal capacity of the cell (Ah).
+    threshold_pct : float, optional
+        End-of-life threshold in percent of nominal (default 80).
+
+    Returns
+    -------
+    float
+        Smallest real, positive root, or ``np.nan`` if the curve never
+        reaches the threshold.
+    """
+    p = np.array(coeffs, dtype=float)          # copy: do not change the caller's array
+    p[-1] -= nominal_ah * threshold_pct / 100  # poly(n) - target = 0
+    roots = np.roots(p)                        # may be complex
+    good = roots[np.isclose(roots.imag, 0) & (roots.real > 0)].real
+    return float(good.min()) if good.size > 0 else np.nan

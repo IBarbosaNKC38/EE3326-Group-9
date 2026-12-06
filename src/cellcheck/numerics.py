@@ -60,3 +60,24 @@ def zscore_outliers(x, z=3.0):
         # A constant signal has no outliers (and dividing by 0 would give NaN)
         return np.zeros(x.shape, dtype=bool)
     return np.abs(x - x.mean()) / std > z
+
+
+def fit_degradation(cycles, capacity, degree=2):
+    """Fit a polynomial capacity-fade curve C(n).
+
+    Parameters
+    ----------
+    cycles : array-like
+        Cycle numbers n.
+    capacity : array-like
+        Measured capacity (Ah) at each cycle.
+    degree : int, optional
+        Polynomial degree (default 2).
+
+    Returns
+    -------
+    numpy.ndarray
+        Polynomial coefficients, highest power first (``np.polyfit`` order).
+    """
+    return np.polyfit(np.asarray(cycles, dtype=float),
+                      np.asarray(capacity, dtype=float), degree)
